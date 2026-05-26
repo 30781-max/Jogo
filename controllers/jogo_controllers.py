@@ -94,3 +94,27 @@ def update_jogo(jogo_id, jogo_data):
     )
     response.headers['Content-Type'] = 'application/json'
     return response
+
+def delete_jogo(jogo_id):
+    jogo = Jogo.query.get(jogo_id)  # Busca o jogo pelo ID no banco de dados
+
+    if jogo:  # Verifica se o jogo foi encontrado
+        db.session.delete(jogo)  # Remove o jogo da sessão
+        db.session.commit()  # Confirma a exclusão no banco de dados
+
+        response = make_response(
+            json.dumps({
+                'mensagem': 'Jogo excluído com sucesso.',
+                'dados': {}
+            }, ensure_ascii=False)
+        )
+        response.headers['Content-Type'] = 'application/json'
+        return response
+    else:
+        # Se o jogo não existir, retorna erro 404
+        response = make_response(
+            json.dumps({'mensagem': 'Jogo não encontrado.', 'dados': {}}, ensure_ascii=False),
+            404
+        )
+        response.headers['Content-Type'] = 'application/json'
+        return response
